@@ -12,7 +12,7 @@ export default function OurVetsPage() {
   return (
     <main className="pt-[140px] pb-10">
       <Reveal>
-        <Vets showCta={false} />
+        <Vets showCta={false} teamPage />
       </Reveal>
       <Reveal>
         <PetWellness />

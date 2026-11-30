@@ -41,6 +41,13 @@ const vets = [
     image: "/images/vet-krishna.webp?v=2",
   },
   {
+    name: "Charmelyn",
+    role: "Receptionist",
+    experience: "4 Years Of Experience",
+    image: "/images/vet-charmelyn.webp",
+    teamPageOnly: true,
+  },
+  {
     name: "Josephine",
     role: "Groomer",
     experience: "5 Years Of Experience",
@@ -50,10 +57,19 @@ const vets = [
 
 const homeTeam = ["Dr Hafiz Mudasser", "Mohsin Shafique", "Dr Imran"];
 
-export function Vets({ showCta = true, featured = false }: { showCta?: boolean; featured?: boolean }) {
+export function Vets({
+  showCta = true,
+  featured = false,
+  teamPage = false,
+}: {
+  showCta?: boolean;
+  featured?: boolean;
+  teamPage?: boolean;
+}) {
+  const roster = teamPage ? vets : vets.filter((vet) => !("teamPageOnly" in vet && vet.teamPageOnly));
   const people = featured
-    ? homeTeam.map((name) => vets.find((vet) => vet.name === name)).filter((vet) => vet !== undefined)
-    : vets;
+    ? homeTeam.map((name) => roster.find((vet) => vet.name === name)).filter((vet) => vet !== undefined)
+    : roster;
   return (
     <section
       id="vets"
