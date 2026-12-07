@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent } from "react";
-import { Frame, PillButton } from "@/components/ui";
+import { Frame, MAPS_LOCATION, PillButton } from "@/components/ui";
 
 const fieldClass =
   "w-full rounded-[12px] border border-[#d7d7d7] bg-white px-[18px] text-base tracking-[-0.8px] text-ink outline-none placeholder:text-[#b1b1b1] transition-shadow duration-300 focus:border-olive/30 focus:shadow-[0px_6px_18px_rgba(58,61,45,0.14)]";
@@ -47,7 +47,9 @@ export function ContactHero() {
             </div>
 
             <a
-              href="https://maps.google.com/?q=Majan+Dubai"
+              href={MAPS_LOCATION}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex h-[96px] items-center gap-8 rounded-[12px] bg-olive px-6 text-cream sm:px-[42px]"
             >
               <img src="/icons/contact-globe.svg" alt="" className="size-[52px] object-contain" />
